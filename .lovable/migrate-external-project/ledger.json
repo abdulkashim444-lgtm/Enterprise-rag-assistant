@@ -88,8 +88,8 @@
       "capability": "cutover_and_publish",
       "source": "Uploaded Next.js application",
       "outcome": "Publish the recreated DocQuery app on Lovable",
-      "status": "in_progress",
-      "next_action": "Publish after clean build and security checks"
+      "status": "verified",
+      "next_action": "None; publishing was requested for https://polished-page-remake.lovable.app"
     },
     {
       "capability": "verification",
