@@ -92,9 +92,16 @@
       "next_action": "None; publishing was requested for https://polished-page-remake.lovable.app"
     },
     {
+      "capability": "account_profiles",
+      "source": "User requested editable profile details",
+      "outcome": "Added owner-only display name, private profile photo, job title, and short bio, with automatic profile creation on registration",
+      "status": "verified",
+      "next_action": "None"
+    },
+    {
       "capability": "verification",
       "source": "All detected production capabilities",
-      "outcome": "Verified build, five automated tests, desktop and mobile layouts, upload, ask, citation, search, evaluation, deletion, and cross-user owner isolation with no browser errors",
+      "outcome": "Verified build, twelve automated tests, desktop and mobile layouts, document workflows, profile editing, photo upload and removal, persistence, and cross-user owner isolation with no browser errors",
       "status": "verified",
       "next_action": "Imported-user verification remains pending until original users and records are supplied"
     }

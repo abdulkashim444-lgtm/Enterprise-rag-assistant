@@ -15,6 +15,20 @@
       "when": 1797432563569,
       "tag": "0001_add_legacy_user_identity_mapping",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1797432828352,
+      "tag": "0002_create_user_profiles",
+      "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "7",
+      "when": 1797432897245,
+      "tag": "0003_add_private_profile_photos",
+      "breakpoints": true
     }
   ]
 }

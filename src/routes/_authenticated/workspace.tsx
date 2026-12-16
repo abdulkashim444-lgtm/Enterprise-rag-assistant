@@ -1,6 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import Workspace from "@/components/Workspace";
-import { accountQueryOptions, chatsQueryOptions, documentsQueryOptions } from "@/lib/workspace-queries";
+import { accountQueryOptions, chatsQueryOptions, documentsQueryOptions, profileQueryOptions } from "@/lib/workspace-queries";
 
 export const Route = createFileRoute("/_authenticated/workspace")({
   head: () => ({
@@ -16,6 +16,7 @@ export const Route = createFileRoute("/_authenticated/workspace")({
   loader: async ({ context }) => {
     await Promise.all([
       context.queryClient.ensureQueryData(accountQueryOptions),
+      context.queryClient.ensureQueryData(profileQueryOptions),
       context.queryClient.ensureQueryData(documentsQueryOptions),
       context.queryClient.ensureQueryData(chatsQueryOptions),
     ]);

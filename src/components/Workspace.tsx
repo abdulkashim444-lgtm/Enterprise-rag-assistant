@@ -11,9 +11,9 @@ import {
   FileUp,
   History,
   LoaderCircle,
+  LogOut,
   Menu,
   MessageSquare,
-  MoreHorizontal,
   Plus,
   Search,
   Sparkles,
@@ -29,11 +29,13 @@ import {
   searchDocuments,
 } from "@/lib/chats.functions";
 import { deleteDocument, uploadDocument } from "@/lib/documents.functions";
-import { accountQueryOptions, chatsQueryOptions, documentsQueryOptions } from "@/lib/workspace-queries";
+import { accountQueryOptions, chatsQueryOptions, documentsQueryOptions, profileQueryOptions } from "@/lib/workspace-queries";
 import type { Citation, Msg, Source } from "@/lib/rag-types";
 import { cn } from "@/lib/utils";
 import sampleHandbook from "@/assets/sample-handbook.pdf.asset.json";
 import { Brand } from "./Brand";
+import { ProfileAvatar } from "./ProfileAvatar";
+import { ProfileDialog } from "./ProfileDialog";
 import { Button } from "./ui/button";
 import { Input } from "./ui/input";
 import { Textarea } from "./ui/textarea";
@@ -44,6 +46,7 @@ export default function Workspace() {
   const navigate = useNavigate();
   const queryClient = useQueryClient();
   const { data: account } = useSuspenseQuery(accountQueryOptions);
+  const { data: profile } = useSuspenseQuery(profileQueryOptions);
   const { data: docs } = useSuspenseQuery(documentsQueryOptions);
   const { data: chats } = useSuspenseQuery(chatsQueryOptions);
 
@@ -65,6 +68,7 @@ export default function Workspace() {
   const [error, setError] = useState("");
   const [cite, setCite] = useState<Citation | null>(null);
   const [menu, setMenu] = useState(false);
+  const [profileOpen, setProfileOpen] = useState(false);
   const file = useRef<HTMLInputElement>(null);
   const end = useRef<HTMLDivElement>(null);
 
@@ -293,16 +297,20 @@ export default function Workspace() {
         </div>
 
         <div className="border-t border-sidebar-border p-4">
-          <div className="flex items-center gap-3 rounded-xl bg-sidebar-accent p-3">
-            <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-sidebar-primary text-sm font-semibold text-sidebar-primary-foreground">
-              {account.email.slice(0, 1).toUpperCase()}
-            </div>
-            <div className="min-w-0 flex-1">
-              <p className="truncate text-xs font-medium text-sidebar-foreground">{account.email}</p>
-              <p className="mt-0.5 flex items-center gap-1 text-[10px] text-sidebar-muted"><CheckCircle2 className="h-3 w-3" /> Private workspace</p>
-            </div>
+          <div className="flex items-center gap-2 rounded-xl bg-sidebar-accent p-2.5">
+            <button className="flex min-w-0 flex-1 items-center gap-3 rounded-lg text-left" onClick={() => setProfileOpen(true)} aria-label="Edit profile">
+              <ProfileAvatar
+                name={profile.display_name || account.email}
+                avatarUrl={profile.avatar_url}
+                className="h-9 w-9 bg-sidebar-primary text-sidebar-primary-foreground"
+              />
+              <span className="min-w-0 flex-1">
+                <span className="block truncate text-xs font-medium text-sidebar-foreground">{profile.display_name || account.email}</span>
+                <span className="mt-0.5 block truncate text-[10px] text-sidebar-muted">{profile.job_title || "Private workspace"}</span>
+              </span>
+            </button>
             <Button variant="sidebarGhost" size="iconSm" onClick={() => void signOut()} aria-label="Sign out">
-              <MoreHorizontal />
+              <LogOut />
             </Button>
           </div>
         </div>
@@ -494,6 +502,7 @@ export default function Workspace() {
           {cite && <SourceViewer key={`${cite.documentId}-${cite.page}-${cite.quote}`} cite={cite} onClose={() => setCite(null)} />}
         </Suspense>
       </ClientOnly>
+      <ProfileDialog open={profileOpen} onOpenChange={setProfileOpen} profile={profile} email={account.email} />
     </div>
   );
 }

@@ -6,3 +6,8 @@
 - [x] Verify the main user flows and security boundaries
 - [x] Publish the app
 - [x] Hand off existing-data import requirements
+
+## Account profiles
+
+- [x] Add editable display name, profile photo, job title, and short bio
+- [x] Verify profile saving, photo upload, and owner-only access

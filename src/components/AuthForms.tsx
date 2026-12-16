@@ -1,6 +1,6 @@
 import { useEffect, useState, type FormEvent, type ReactNode } from "react";
 import { Link, useNavigate } from "@tanstack/react-router";
-import { ArrowLeft, ArrowRight, CheckCircle2, FileSearch, KeyRound, Mail, ShieldCheck } from "lucide-react";
+import { ArrowLeft, ArrowRight, CheckCircle2, FileSearch, KeyRound, Mail, ShieldCheck, UserRound } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import { Brand } from "./Brand";
 import { Button } from "./ui/button";
@@ -50,6 +50,7 @@ const inputClass = "h-12 rounded-xl bg-card px-4 shadow-none focus-visible:ring-
 
 export function AuthForm({ mode }: { mode: "login" | "register" }) {
   const navigate = useNavigate();
+  const [displayName, setDisplayName] = useState("");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [error, setError] = useState("");
@@ -80,7 +81,7 @@ export function AuthForm({ mode }: { mode: "login" | "register" }) {
     const { data, error: signUpError } = await supabase.auth.signUp({
       email,
       password,
-      options: { emailRedirectTo: window.location.origin },
+      options: { emailRedirectTo: window.location.origin, data: { display_name: displayName.trim() } },
     });
     if (signUpError) {
       setError(signUpError.message);
@@ -116,6 +117,24 @@ export function AuthForm({ mode }: { mode: "login" | "register" }) {
       description={mode === "login" ? "Pick up a conversation or ask something new." : "Start asking questions grounded in your own documents."}
     >
       <form onSubmit={submit} className="space-y-5">
+        {mode === "register" && (
+          <div className="space-y-2">
+            <Label htmlFor="display-name">Display name</Label>
+            <div className="relative">
+              <UserRound className="pointer-events-none absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
+              <Input
+                id="display-name"
+                className={`${inputClass} pl-11`}
+                autoComplete="name"
+                required
+                maxLength={80}
+                value={displayName}
+                onChange={(event) => setDisplayName(event.target.value)}
+                placeholder="Your name"
+              />
+            </div>
+          </div>
+        )}
         <div className="space-y-2">
           <Label htmlFor="email">Email</Label>
           <div className="relative">
