@@ -10,7 +10,14 @@ import type { Doc, DocumentKind, DocumentSource } from "./rag-types";
 type DocumentRow = Database["public"]["Tables"]["documents"]["Row"];
 
 function toDoc(row: DocumentRow): Doc {
-  return { ...row, kind: row.kind as DocumentKind };
+  return {
+    id: row.id,
+    name: row.name,
+    kind: row.kind as DocumentKind,
+    size_bytes: row.size_bytes,
+    page_count: row.page_count,
+    created_at: row.created_at,
+  };
 }
 
 function contentTypeFor(kind: DocumentKind) {

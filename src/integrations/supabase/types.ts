@@ -109,6 +109,31 @@ export type Database = {
         }
         Relationships: []
       }
+      legacy_user_mappings: {
+        Row: {
+          created_at: string
+          email: string
+          original_user_id: string
+          user_id: string
+          verified_at: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          email: string
+          original_user_id: string
+          user_id: string
+          verified_at?: string | null
+        }
+        Update: {
+          created_at?: string
+          email?: string
+          original_user_id?: string
+          user_id?: string
+          verified_at?: string | null
+        }
+        Relationships: []
+      }
       messages: {
         Row: {
           chat_id: string

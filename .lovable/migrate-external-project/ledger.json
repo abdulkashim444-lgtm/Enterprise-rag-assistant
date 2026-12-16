@@ -3,72 +3,72 @@
     {
       "capability": "application_code",
       "source": "Next.js archive: app/, components/, lib/",
-      "outcome": "Recreate all product screens and behavior in TanStack Start with an improved visual layout",
-      "status": "in_progress",
-      "next_action": "Build the DocQuery workspace and authentication screens"
+      "outcome": "Recreated all product screens and behavior in TanStack Start with an improved responsive visual layout",
+      "status": "verified",
+      "next_action": "None"
     },
     {
       "capability": "database_schema",
       "source": "db/schema.sql: users, documents, chunks, chats, messages, usage_daily",
-      "outcome": "Migrate user-owned data, pgvector search, citations, evaluations, and daily limits to Lovable Cloud",
-      "status": "in_progress",
-      "next_action": "Apply the schema, grants, indexes, RLS policies, and vector-search function"
+      "outcome": "Migrated user-owned data, pgvector search, citations, evaluations, daily limits, grants, indexes, and RLS policies to Lovable Cloud",
+      "status": "verified",
+      "next_action": "None"
     },
     {
       "capability": "existing_records",
       "source": "No record export included in the archive",
-      "outcome": "Import existing application records when filtered CSV or JSON exports are supplied",
+      "outcome": "Import existing application records and original document bytes when filtered exports are supplied",
       "status": "pending",
-      "next_action": "Request per-table CSV or JSON exports after preview"
+      "next_action": "Request per-table CSV or JSON exports and original document files after preview"
     },
     {
       "capability": "authentication",
       "source": "Email/password registration, login, logout, seven-day sessions, demo account",
-      "outcome": "Replace custom password and cookie handling with Lovable Cloud email authentication and first-login verification for imported users",
-      "status": "in_progress",
-      "next_action": "Implement login, registration, password reset, and protected workspace routes; existing identities await export"
+      "outcome": "Replaced custom password and cookie handling with Lovable Cloud email authentication; new account flows and protected workspace are implemented, while existing identities and the demo account await export/import",
+      "status": "pending",
+      "next_action": "Request the original user export with original user IDs and email addresses; imported users must verify email and choose a new password on first visit"
     },
     {
       "capability": "authorization",
       "source": "Every source SQL query is scoped by user_id",
-      "outcome": "Enforce owner-only access with RLS on every table and private document storage",
-      "status": "in_progress",
-      "next_action": "Verify owner-only reads and writes"
+      "outcome": "Enforced owner-only access with RLS on every table and private document storage; a second test user could not see the first user's document",
+      "status": "verified",
+      "next_action": "None"
     },
     {
       "capability": "document_files",
       "source": "PDF, DOCX, TXT and MD bytes stored in documents.data; sample-handbook.pdf",
-      "outcome": "Store uploaded files privately, preserve the sample PDF, and open cited PDF pages or extracted text",
-      "status": "in_progress",
-      "next_action": "Create private storage and implement signed source viewing"
+      "outcome": "New uploads use private storage, the sample PDF is preserved, and cited PDF pages open with quote highlighting; existing document bytes await export",
+      "status": "verified",
+      "next_action": "Import original document bytes with existing records when supplied"
     },
     {
       "capability": "ai_answer_generation",
       "source": "lib/gemini.ts and lib/rag.ts using Gemini structured JSON",
-      "outcome": "Preserve grounded answers, verified citations, and answer evaluation through Lovable AI Gateway",
-      "status": "in_progress",
-      "next_action": "Install the AI SDK, discover models, and implement generation"
+      "outcome": "Preserved grounded answers, verified citations, and answer evaluation through Lovable AI Gateway; browser test returned the correct INR 6,000 answer and a 5/5 evaluation",
+      "status": "verified",
+      "next_action": "None"
     },
     {
       "capability": "semantic_embeddings",
       "source": "gemini-embedding-2 with 768-dimensional normalized vectors",
-      "outcome": "Preserve the existing embedding model and vector size for compatible retrieval",
-      "status": "in_progress",
-      "next_action": "Generate document and query embeddings and verify cosine search"
+      "outcome": "Preserved the existing embedding model and vector size; semantic search returned the correct page 4 passage first",
+      "status": "verified",
+      "next_action": "None"
     },
     {
       "capability": "public_http_endpoints",
       "source": "Internal /api/auth, /api/documents, /api/chats, /api/ask, /api/search, /api/messages routes",
-      "outcome": "Replace app-internal calls with authenticated server functions; no external callers or webhooks detected",
-      "status": "in_progress",
-      "next_action": "Use server functions and signed file URLs"
+      "outcome": "Replaced app-internal calls with authenticated server functions and signed file URLs; no external callers or webhooks detected",
+      "status": "verified",
+      "next_action": "None"
     },
     {
       "capability": "external_providers",
       "source": "Google Gemini API and PostgreSQL/pgvector",
-      "outcome": "Move database to Lovable Cloud and AI calls to Lovable AI Gateway; no other production providers detected",
-      "status": "in_progress",
-      "next_action": "Verify AI and database flows"
+      "outcome": "Moved the database to Lovable Cloud and AI calls to Lovable AI Gateway; no other production providers detected",
+      "status": "verified",
+      "next_action": "None"
     },
     {
       "capability": "secrets",
@@ -88,15 +88,15 @@
       "capability": "cutover_and_publish",
       "source": "Uploaded Next.js application",
       "outcome": "Publish the recreated DocQuery app on Lovable",
-      "status": "pending",
-      "next_action": "Verify the app and publish after security checks"
+      "status": "in_progress",
+      "next_action": "Publish after clean build and security checks"
     },
     {
       "capability": "verification",
       "source": "All detected production capabilities",
-      "outcome": "Exercise authentication, upload, ask, citation, search, evaluation, deletion, and owner isolation",
-      "status": "pending",
-      "next_action": "Run browser and backend verification"
+      "outcome": "Verified build, five automated tests, desktop and mobile layouts, upload, ask, citation, search, evaluation, deletion, and cross-user owner isolation with no browser errors",
+      "status": "verified",
+      "next_action": "Imported-user verification remains pending until original users and records are supplied"
     }
   ]
 }

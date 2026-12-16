@@ -28,3 +28,5 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+- DocQuery uses authenticated TanStack server functions for app-internal work, Lovable Cloud RLS for owner isolation, private storage for source files, and the Lovable AI Gateway for Gemini generation and embeddings; this keeps secrets off the client and preserves per-user access on every operation.
