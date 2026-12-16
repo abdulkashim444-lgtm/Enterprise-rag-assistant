@@ -1,23 +1,35 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { useEffect } from "react";
+import { createFileRoute, useNavigate } from "@tanstack/react-router";
+import { LoaderCircle } from "lucide-react";
+import { supabase } from "@/integrations/supabase/client";
+import { Brand } from "@/components/Brand";
 
-// The home route ships no og:image, so serve-time hosting can inject the
-// project's social preview (explicit og:image or latest screenshot).
 export const Route = createFileRoute("/")({
-  component: Index,
+  head: () => ({
+    meta: [
+      { title: "DocQuery — Ask your documents" },
+      { name: "description", content: "Open your private DocQuery workspace for grounded answers and source-backed citations." },
+      { property: "og:title", content: "DocQuery — Ask your documents" },
+      { property: "og:description", content: "Open your private workspace for grounded answers and source-backed citations." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
+    ],
+  }),
+  component: HomeRedirect,
 });
 
-// IMPORTANT: Replace this placeholder. See ./README.md for routing conventions.
-function Index() {
+function HomeRedirect() {
+  const navigate = useNavigate();
+  useEffect(() => {
+    void supabase.auth.getSession().then(({ data }) => {
+      void navigate({ to: data.session ? "/workspace" : "/login", replace: true });
+    });
+  }, [navigate]);
+
   return (
-    <div
-      className="flex min-h-screen items-center justify-center"
-      style={{ backgroundColor: "#fcfbf8" }}
-    >
-      <img
-        data-lovable-blank-page-placeholder="REMOVE_THIS"
-        src="https://cdn.gpteng.co/blank-app-v1.svg"
-        alt="Your app will live here!"
-      />
-    </div>
+    <main className="flex min-h-dvh flex-col items-center justify-center gap-6 bg-background">
+      <Brand />
+      <p className="flex items-center gap-2 text-sm text-muted-foreground"><LoaderCircle className="h-4 w-4 animate-spin" /> Opening DocQuery…</p>
+    </main>
   );
 }
