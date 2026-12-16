@@ -30,3 +30,4 @@ use the editor.
 <!-- LOVABLE:END -->
 
 - DocQuery uses authenticated TanStack server functions for app-internal work, Lovable Cloud RLS for owner isolation, private storage for source files, and the Lovable AI Gateway for Gemini generation and embeddings; this keeps secrets off the client and preserves per-user access on every operation.
+- Keep the generated DocQuery favicon as a small raster in public/ and reference it from the root head; do not retain the template favicon, so browser tabs show DocQuery branding.
